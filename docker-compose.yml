@@ -1,0 +1,30 @@
+services:
+  app:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    image: tts-backend:latest  # This names your image for saving
+    ports:
+      - "8001:8000"
+    environment:
+      # Override MongoDB URL to use the docker service
+      - MONGODB_URL=mongodb://mongodb:27017
+      # Load other variables from .env file
+    env_file:
+      - .env
+    depends_on:
+      - mongodb
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:7.0
+    ports:
+      - "27018:27017"
+    volumes:
+      - ./mongodb_data:/data/db
+    environment:
+      - MONGO_INITDB_DATABASE=tts
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:

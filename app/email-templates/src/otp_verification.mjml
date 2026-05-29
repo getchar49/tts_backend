@@ -1,0 +1,28 @@
+<mjml>
+  <mj-body background-color="#fafbfc">
+    <mj-section background-color="#fff" padding="40px 20px">
+      <mj-column vertical-align="middle" width="100%">
+        <mj-text align="center" padding="35px" font-size="20px" color="#333">{{ project_name }} - Email Verification</mj-text>
+        <mj-text align="center" font-size="16px" padding-left="25px" padding-right="25px" font-family="Arial, Helvetica, sans-serif" color="#555">
+          <span>Hello {{ username }},</span>
+        </mj-text>
+        <mj-text align="center" font-size="16px" padding-left="25px" padding-right="25px" font-family="Arial, Helvetica, sans-serif" color="#555">
+          Thank you for signing up! Please use the verification code below to complete your registration:
+        </mj-text>
+        <mj-text align="center" font-size="32px" font-weight="bold" padding="30px 25px 20px 25px" font-family="Arial, Helvetica, sans-serif" color="#009688" background-color="#f8f8f8" border-radius="8px">
+          {{ otp_code }}
+        </mj-text>
+        <mj-text align="center" font-size="14px" padding-left="25px" padding-right="25px" font-family="Arial, Helvetica, sans-serif" color="#888">
+          This verification code will expire in {{ expire_minutes }} minutes.
+        </mj-text>
+        <mj-text align="center" font-size="14px" padding-left="25px" padding-right="25px" font-family="Arial, Helvetica, sans-serif" color="#888">
+          If you didn't create an account with {{ project_name }}, please ignore this email.
+        </mj-text>
+        <mj-button align="center" font-size="18px" background-color="#009688" border-radius="8px" color="#fff" href="{{ link }}" padding="15px 30px">
+          Go to {{ project_name }}
+        </mj-button>
+        <mj-divider border-color="#ccc" border-width="2px"></mj-divider>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml> 

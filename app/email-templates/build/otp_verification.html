@@ -1,0 +1,33 @@
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <title>{{ project_name }} - Email Verification</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style type="text/css">
+    body { margin: 0; padding: 0; background-color: #fafbfc; font-family: Arial, Helvetica, sans-serif; }
+    .container { max-width: 600px; margin: 0 auto; background-color: #fff; padding: 40px 20px; }
+    .header { text-align: center; padding: 35px; font-size: 20px; color: #333; font-weight: bold; }
+    .content { text-align: center; font-size: 16px; padding: 0 25px; color: #555; line-height: 1.5; }
+    .otp-code { font-size: 32px; font-weight: bold; padding: 30px 25px 20px 25px; color: #009688; background-color: #f8f8f8; border-radius: 8px; margin: 20px 0; display: inline-block; letter-spacing: 4px; }
+    .small-text { font-size: 14px; color: #888; padding: 0 25px; margin: 10px 0; }
+    .button { display: inline-block; font-size: 18px; background-color: #009688; border-radius: 8px; color: #fff; text-decoration: none; padding: 15px 30px; margin: 20px 0; }
+    .divider { border: none; height: 2px; background-color: #ccc; margin: 30px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">{{ project_name }} - Email Verification</div>
+    <div class="content">
+      <p>Hello {{ username }},</p>
+      <p>Thank you for signing up! Please use the verification code below to complete your registration:</p>
+      <div class="otp-code">{{ otp_code }}</div>
+      <p class="small-text">This verification code will expire in {{ expire_minutes }} minutes.</p>
+      <p class="small-text">If you didn't create an account with {{ project_name }}, please ignore this email.</p>
+      <a href="{{ link }}" class="button">Go to {{ project_name }}</a>
+      <hr class="divider">
+    </div>
+  </div>
+</body>
+</html> 
